@@ -22,7 +22,10 @@ class Database {
             port: EnvVar.DB_PORT,
             waitForConnections: true,
             connectionLimit: 100,
-            queueLimit: 0
+            queueLimit: 0,
+            ssl: {
+                rejectUnauthorized: false   
+            }
         });
     }
 
@@ -36,6 +39,10 @@ export const db = Database.getInstance().getPool();
 
 export async function initializeDatabase() {
     console.log("Inicializando o banco de dados e tabelas...");
+    console.log("HOST:", EnvVar.DB_HOST);
+    console.log("PORT:", EnvVar.DB_PORT);
+    console.log("USER:", EnvVar.DB_USER);
+    console.log("DATABASE:", EnvVar.DB_DATABASE);
     try {
         const tempConnection = await mysql.createConnection({
             host: EnvVar.DB_HOST,
@@ -46,7 +53,7 @@ export async function initializeDatabase() {
         });
 
 
-        const dbName = process.env.DB_DATABASE || 'deploy';
+        const dbName = EnvVar.DB_DATABASE || 'deploy';
 
 
         await tempConnection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\`;`);
