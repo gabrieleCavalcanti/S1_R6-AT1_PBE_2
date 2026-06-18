@@ -65,7 +65,7 @@ export async function initializeDatabase() {
 
         await tempConnection.query(`
             CREATE TABLE IF NOT EXISTS produtos (
-                id int NOT NULL AUTO_INCREMENT,
+                id INT PRIMARY KEY AUTO_INCREMENT,
                 nome varchar(45) NOT NULL,
                 dataCad datetime DEFAULT CURRENT_TIMESTAMP,
                 img varchar(255) NOT NULL,
@@ -79,7 +79,7 @@ export async function initializeDatabase() {
 
         await tempConnection.query(`
             CREATE TABLE IF NOT EXISTS clientes (
-                id int NOT NULL AUTO_INCREMENT,
+                id INT PRIMARY KEY AUTO_INCREMENT,
                 nome varchar(150) NOT NULL,
                 cpf varchar(14) DEFAULT NULL,
                 email varchar(150) NOT NULL
@@ -89,7 +89,7 @@ export async function initializeDatabase() {
 
         await tempConnection.query(`
             CREATE TABLE IF NOT EXISTS vendedores (
-                id int NOT NULL AUTO_INCREMENT,
+                id INT PRIMARY KEY AUTO_INCREMENT,
                 nome varchar(150) NOT NULL,
                 email varchar(150) NOT NULL
             );
@@ -97,7 +97,7 @@ export async function initializeDatabase() {
 
         await tempConnection.query(`
             CREATE TABLE IF NOT EXISTS pedidos (
-                id int NOT NULL AUTO_INCREMENT,
+                id INT PRIMARY KEY AUTO_INCREMENT,
                 idVendedor int NOT NULL,
                 idCliente int NOT NULL,
                 dataCad datetime DEFAULT CURRENT_TIMESTAMP,
@@ -110,7 +110,7 @@ export async function initializeDatabase() {
 
         await tempConnection.query(`
             CREATE TABLE IF NOT EXISTS itenspedido (
-                id int NOT NULL AUTO_INCREMENT,
+                id INT PRIMARY KEY AUTO_INCREMENT,
                 idPedido int NOT NULL,
                 idProduto int NOT NULL,
                 qtd int NOT NULL,
